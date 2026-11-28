@@ -1,3 +1,11 @@
+function isValidIdempotencyKey(idempotencyKey) {
+  return (
+    typeof idempotencyKey === "string" &&
+    idempotencyKey.length >= 16 &&
+    idempotencyKey.length <= 64
+  );
+}
+
 function createFingerprint({ studentId, classId, term }) {
   return JSON.stringify([studentId, classId, term]);
 }
@@ -9,11 +17,7 @@ function createScope({ studentId, term }) {
 export async function submitEnrollment(request, ports) {
   const { studentId, classId, term, idempotencyKey } = request;
 
-  if (
-    typeof idempotencyKey !== "string" ||
-    idempotencyKey.length < 16 ||
-    idempotencyKey.length > 64
-  ) {
+  if (!isValidIdempotencyKey(idempotencyKey)) {
     return {
       code: "INVALID_KEY",
     };

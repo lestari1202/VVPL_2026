@@ -33,10 +33,6 @@ export async function submitEnrollment(request, ports) {
   const existing = await ports.idempotency.find(scope, idempotencyKey);
 
   if (existing) {
-    if (existing.fingerprint === fingerprint) {
-      return existing.result;
-    }
-
     return {
       code: "IDEMPOTENCY_CONFLICT",
     };

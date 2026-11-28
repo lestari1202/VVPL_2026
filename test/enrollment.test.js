@@ -26,3 +26,23 @@ test("UT01 - key baru dan kursi tersedia menghasilkan enrollment", async () => {
   assert.equal(ports.seat.getSeats("KLS001"), 0);
   assert.equal(ports.idempotency.completeCalls, 1);
 });
+
+test("UT02 - replay key dan payload sama mengembalikan hasil pertama tanpa efek tambahan", async () => {
+  const ports = createTestPorts();
+
+  const first = await submitEnrollment(validRequest(), ports);
+
+  const second = await submitEnrollment(validRequest(), ports);
+
+  assert.equal(first.code, "OK");
+
+  assert.equal(second.code, "OK");
+
+  assert.equal(second.enrollmentId, first.enrollmentId);
+
+  assert.equal(ports.enrollment.records.length, 1);
+
+  assert.equal(ports.seat.reserveCalls, 1);
+
+  assert.equal(ports.idempotency.completeCalls, 1);
+});

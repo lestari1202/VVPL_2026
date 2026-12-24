@@ -1,0 +1,122 @@
+[
+  {
+    "run_id": "RUN-01",
+    "timestamp": "2026-12-24T10:55:38.034Z",
+    "duration_ms": 1439.62,
+    "build": "LOCAL-1",
+    "browser": "Chromium 161.0.8219.4",
+    "synthetic_data_id": "SYN-001",
+    "result": "PASS",
+    "last_step": "Mengirim KRS",
+    "log_reference": "logs/RUN-01.log",
+    "error": ""
+  },
+  {
+    "run_id": "RUN-02",
+    "timestamp": "2026-12-24T10:55:39.512Z",
+    "duration_ms": 746.58,
+    "build": "LOCAL-1",
+    "browser": "Chromium 161.0.8219.4",
+    "synthetic_data_id": "SYN-001",
+    "result": "PASS",
+    "last_step": "Mengirim KRS",
+    "log_reference": "logs/RUN-02.log",
+    "error": ""
+  },
+  {
+    "run_id": "RUN-03",
+    "timestamp": "2026-12-24T10:55:40.267Z",
+    "duration_ms": 686.83,
+    "build": "LOCAL-1",
+    "browser": "Chromium 161.0.8219.4",
+    "synthetic_data_id": "SYN-001",
+    "result": "PASS",
+    "last_step": "Mengirim KRS",
+    "log_reference": "logs/RUN-03.log",
+    "error": ""
+  },
+  {
+    "run_id": "RUN-04",
+    "timestamp": "2026-12-24T10:55:40.968Z",
+    "duration_ms": 670.09,
+    "build": "LOCAL-1",
+    "browser": "Chromium 161.0.8219.4",
+    "synthetic_data_id": "SYN-001",
+    "result": "PASS",
+    "last_step": "Mengirim KRS",
+    "log_reference": "logs/RUN-04.log",
+    "error": ""
+  },
+  {
+    "run_id": "RUN-05",
+    "timestamp": "2026-12-24T10:55:41.648Z",
+    "duration_ms": 715.6,
+    "build": "LOCAL-1",
+    "browser": "Chromium 161.0.8219.4",
+    "synthetic_data_id": "SYN-001",
+    "result": "PASS",
+    "last_step": "Mengirim KRS",
+    "log_reference": "logs/RUN-05.log",
+    "error": ""
+  },
+  {
+    "run_id": "RUN-06",
+    "timestamp": "2026-12-24T10:55:42.371Z",
+    "duration_ms": 643.31,
+    "build": "LOCAL-1",
+    "browser": "Chromium 161.0.8219.4",
+    "synthetic_data_id": "SYN-001",
+    "result": "PASS",
+    "last_step": "Mengirim KRS",
+    "log_reference": "logs/RUN-06.log",
+    "error": ""
+  },
+  {
+    "run_id": "RUN-07",
+    "timestamp": "2026-12-24T10:55:43.021Z",
+    "duration_ms": 626.55,
+    "build": "LOCAL-1",
+    "browser": "Chromium 161.0.8219.4",
+    "synthetic_data_id": "SYN-001",
+    "result": "PASS",
+    "last_step": "Mengirim KRS",
+    "log_reference": "logs/RUN-07.log",
+    "error": ""
+  },
+  {
+    "run_id": "RUN-08",
+    "timestamp": "2026-12-24T10:55:43.658Z",
+    "duration_ms": 721.03,
+    "build": "LOCAL-1",
+    "browser": "Chromium 161.0.8219.4",
+    "synthetic_data_id": "SYN-001",
+    "result": "PASS",
+    "last_step": "Mengirim KRS",
+    "log_reference": "logs/RUN-08.log",
+    "error": ""
+  },
+  {
+    "run_id": "RUN-09",
+    "timestamp": "2026-12-24T10:55:44.386Z",
+    "duration_ms": 588.37,
+    "build": "LOCAL-1",
+    "browser": "Chromium 161.0.8219.4",
+    "synthetic_data_id": "SYN-001",
+    "result": "PASS",
+    "last_step": "Mengirim KRS",
+    "log_reference": "logs/RUN-09.log",
+    "error": ""
+  },
+  {
+    "run_id": "RUN-10",
+    "timestamp": "2026-12-24T10:55:44.985Z",
+    "duration_ms": 700.06,
+    "build": "LOCAL-1",
+    "browser": "Chromium 161.0.8219.4",
+    "synthetic_data_id": "SYN-001",
+    "result": "PASS",
+    "last_step": "Mengirim KRS",
+    "log_reference": "logs/RUN-10.log",
+    "error": ""
+  }
+]

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal KRS - Aplikasi Latihan</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f1f5f9;
+        color: #1e293b;
+      }
+      header {
+        background: #17365d;
+        color: white;
+        padding: 20px 8%;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 23px;
+      }
+      header p {
+        margin: 7px 0 0;
+        color: #dbeafe;
+      }
+      main {
+        max-width: 850px;
+        margin: 35px auto;
+        padding: 0 18px;
+      }
+      .panel {
+        background: white;
+        padding: 25px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px #0000000d;
+      }
+      h2 {
+        margin-top: 0;
+        color: #17365d;
+      }
+      label {
+        display: block;
+        margin: 14px 0 6px;
+      }
+      input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+      }
+      button {
+        padding: 11px 18px;
+        border: 0;
+        border-radius: 6px;
+        background: #1d4ed8;
+        color: white;
+        cursor: pointer;
+        margin-top: 12px;
+      }
+      button:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+      }
+      .secondary {
+        background: #475569;
+      }
+      .success {
+        background: #dcfce7;
+        color: #166534;
+        padding: 14px;
+        border-radius: 6px;
+        margin-top: 15px;
+      }
+      .hidden {
+        display: none;
+      }
+      .class-item {
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        padding: 15px;
+        margin-top: 15px;
+      }
+      .muted {
+        color: #64748b;
+      }
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #64748b;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Portal KRS</h1>
+      <p>Aplikasi latihan pengujian otomatisasi GUI</p>
+    </header>
+
+    <main>
+      <section id="login-panel" class="panel">
+        <h2>Login Mahasiswa</h2>
+        <p class="muted">Gunakan akun latihan yang tersedia.</p>
+
+        <form id="login-form">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            placeholder="Masukkan username"
+            required
+          />
+
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Masukkan password"
+            required
+          />
+
+          <button type="submit" id="login-button">Login</button>
+        </form>
+        <p id="login-error" role="alert"></p>
+      </section>
+
+      <section id="dashboard" class="panel hidden">
+        <h2>Dashboard Mahasiswa</h2>
+        <p>Selamat datang, <strong id="student-name">Mahasiswa Uji</strong>.</p>
+        <p class="muted">Tahun akademik 2026/2027</p>
+        <button id="logout-button" class="secondary">Logout</button>
+      </section>
+
+      <section id="course-panel" class="panel hidden">
+        <h2>Pencarian Mata Kuliah</h2>
+        <label for="course-search">Kode atau nama mata kuliah</label>
+        <input id="course-search" placeholder="Contoh: IF-301" />
+        <button id="search-button">Cari Kelas</button>
+
+        <div id="course-result" aria-live="polite"></div>
+        <div id="selected-course"></div>
+
+        <button id="submit-krs" disabled>Kirim KRS</button>
+        <div id="submission-result" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>Aplikasi simulasi lokal untuk keperluan pembelajaran VVPL.</footer>
+
+    <script>
+      const loginPanel = document.getElementById("login-panel");
+      const dashboard = document.getElementById("dashboard");
+      const coursePanel = document.getElementById("course-panel");
+      const loginForm = document.getElementById("login-form");
+      const loginError = document.getElementById("login-error");
+      const courseResult = document.getElementById("course-result");
+      const selectedCourse = document.getElementById("selected-course");
+      const submitButton = document.getElementById("submit-krs");
+      const submissionResult = document.getElementById("submission-result");
+
+      const course = {
+        code: "IF-301",
+        name: "Pengujian Perangkat Lunak",
+        credits: 3,
+        schedule: "Senin, 08.00 - 10.30",
+        lecturer: "Dosen Pengampu",
+      };
+
+      let isLoggedIn = false;
+      let isCourseSelected = false;
+      let isSubmitted = false;
+
+      loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        if (username === "mahasiswa01" && password === "KRS12345") {
+          isLoggedIn = true;
+          loginError.textContent = "";
+          loginPanel.classList.add("hidden");
+          dashboard.classList.remove("hidden");
+          coursePanel.classList.remove("hidden");
+        } else {
+          loginError.textContent = "Username atau password tidak sesuai.";
+        }
+      });
+
+      document.getElementById("logout-button").addEventListener("click", () => {
+        isLoggedIn = false;
+        isCourseSelected = false;
+        isSubmitted = false;
+        loginPanel.classList.remove("hidden");
+        dashboard.classList.add("hidden");
+        coursePanel.classList.add("hidden");
+        loginForm.reset();
+        resetCourse();
+      });
+
+      document.getElementById("search-button").addEventListener("click", () => {
+        const keyword = document
+          .getElementById("course-search")
+          .value.trim()
+          .toUpperCase();
+
+        if (!isLoggedIn) return;
+
+        if (keyword === "IF-301" || keyword === course.name.toUpperCase()) {
+          courseResult.innerHTML = `
+          <div class="class-item">
+            <strong>${course.code} - ${course.name}</strong>
+            <p>SKS: ${course.credits}</p>
+            <p>Jadwal: ${course.schedule}</p>
+            <p>Dosen: ${course.lecturer}</p>
+            <button id="add-course">Tambah Kelas</button>
+          </div>`;
+
+          document
+            .getElementById("add-course")
+            .addEventListener("click", addCourse);
+        } else {
+          courseResult.textContent = "Kelas tidak ditemukan.";
+        }
+      });
+
+      function addCourse() {
+        if (!isLoggedIn || isSubmitted) return;
+
+        isCourseSelected = true;
+        selectedCourse.innerHTML = `
+        <div class="success" id="selected-message">
+          Kelas IF-301 berhasil ditambahkan ke daftar KRS.
+        </div>`;
+        submitButton.disabled = false;
+      }
+
+      submitButton.addEventListener("click", () => {
+        if (!isLoggedIn || !isCourseSelected || isSubmitted) return;
+
+        isSubmitted = true;
+        const applicationNumber = "KRS-2026-0001";
+
+        submissionResult.innerHTML = `
+        <div class="success" id="submission-proof">
+          <strong>KRS berhasil dikirim!</strong>
+          <p>Status: <span id="submission-status">KRS tersimpan</span></p>
+          <p>Nomor pengajuan:
+            <strong id="application-number">${applicationNumber}</strong>
+          </p>
+        </div>`;
+
+        submitButton.disabled = true;
+      });
+
+      function resetCourse() {
+        isCourseSelected = false;
+        isSubmitted = false;
+        courseResult.innerHTML = "";
+        selectedCourse.innerHTML = "";
+        submissionResult.innerHTML = "";
+        document.getElementById("course-search").value = "";
+        submitButton.disabled = true;
+      }
+    </script>
+  </body>
+</html>

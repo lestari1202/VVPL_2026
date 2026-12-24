@@ -1,0 +1,11 @@
+run_id,timestamp,duration_ms,build,browser,synthetic_data_id,result,last_step,log_reference,error
+"RUN-01","2026-12-24T10:55:38.034Z","1439.62","LOCAL-1","Chromium 161.0.8219.4","SYN-001","PASS","Mengirim KRS","logs/RUN-01.log",""
+"RUN-02","2026-12-24T10:55:39.512Z","746.58","LOCAL-1","Chromium 161.0.8219.4","SYN-001","PASS","Mengirim KRS","logs/RUN-02.log",""
+"RUN-03","2026-12-24T10:55:40.267Z","686.83","LOCAL-1","Chromium 161.0.8219.4","SYN-001","PASS","Mengirim KRS","logs/RUN-03.log",""
+"RUN-04","2026-12-24T10:55:40.968Z","670.09","LOCAL-1","Chromium 161.0.8219.4","SYN-001","PASS","Mengirim KRS","logs/RUN-04.log",""
+"RUN-05","2026-12-24T10:55:41.648Z","715.6","LOCAL-1","Chromium 161.0.8219.4","SYN-001","PASS","Mengirim KRS","logs/RUN-05.log",""
+"RUN-06","2026-12-24T10:55:42.371Z","643.31","LOCAL-1","Chromium 161.0.8219.4","SYN-001","PASS","Mengirim KRS","logs/RUN-06.log",""
+"RUN-07","2026-12-24T10:55:43.021Z","626.55","LOCAL-1","Chromium 161.0.8219.4","SYN-001","PASS","Mengirim KRS","logs/RUN-07.log",""
+"RUN-08","2026-12-24T10:55:43.658Z","721.03","LOCAL-1","Chromium 161.0.8219.4","SYN-001","PASS","Mengirim KRS","logs/RUN-08.log",""
+"RUN-09","2026-12-24T10:55:44.386Z","588.37","LOCAL-1","Chromium 161.0.8219.4","SYN-001","PASS","Mengirim KRS","logs/RUN-09.log",""
+"RUN-10","2026-12-24T10:55:44.985Z","700.06","LOCAL-1","Chromium 161.0.8219.4","SYN-001","PASS","Mengirim KRS","logs/RUN-10.log",""
